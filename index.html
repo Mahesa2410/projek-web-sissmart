@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SisSmart Lite — Sistem Informasi Siswa</title>
+
+  <!--
+    ════════════════════════════════════════════
+    SisSmart Lite v1.0.0
+    Sistem Informasi Manajemen Siswa
+    ════════════════════════════════════════════
+    Struktur File:
+      index.html        ← Halaman utama (file ini)
+      css/style.css     ← Semua styling
+      js/db.js          ← Namespace DB (localStorage)
+      js/models.js      ← Kelas Person, Siswa, Nilai, Validasi
+      js/app.js         ← Namespace App (UI & logika)
+    ════════════════════════════════════════════
+  -->
+
+  <!-- j. External Library: Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- j. External Library: Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <!-- Stylesheet lokal -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HEADER
+══════════════════════════════════════ -->
+<header>
+  <div>
+    <h1>📚 SisSmart Lite</h1>
+    <span>Sistem Informasi Siswa Sederhana</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     NAVIGASI TAB
+══════════════════════════════════════ -->
+<nav class="tabs">
+  <div class="tab active" onclick="App.goto('dashboard')">🏠 Dashboard</div>
+  <div class="tab"        onclick="App.goto('siswa')">👤 Siswa</div>
+  <div class="tab"        onclick="App.goto('nilai')">📝 Nilai</div>
+  <div class="tab"        onclick="App.goto('laporan')">📊 Laporan</div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     KONTEN UTAMA
+══════════════════════════════════════ -->
+<div class="container">
+
+  <!-- ─── HALAMAN: DASHBOARD ─── -->
+  <div id="page-dashboard" class="page active">
+    <div class="stats" id="stats"></div>
+    <div class="chart-row">
+      <div class="card">
+        <div class="card-title">📊 Distribusi Grade</div>
+        <canvas id="cGrade"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">🏫 Siswa per Kelas</div>
+        <canvas id="cKelas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── HALAMAN: DATA SISWA ─── -->
+  <div id="page-siswa" class="page">
+
+    <!-- Form Tambah / Edit Siswa -->
+    <div class="card">
+      <div class="card-title" id="form-siswa-title">➕ Tambah Siswa</div>
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="f-nis">NIS</label>
+          <input id="f-nis" placeholder="2024001" maxlength="10" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="f-nama">Nama Lengkap</label>
+          <input id="f-nama" placeholder="Budi Santoso" />
+        </div>
+
+        <div class="form-group">
+          <label for="f-kelas">Kelas</label>
+          <select id="f-kelas">
+            <option value="">-- Pilih Kelas --</option>
+            <option>X-A</option>
+            <option>X-B</option>
+            <option>XI-A</option>
+            <option>XI-B</option>
+            <option>XII-A</option>
+            <option>XII-B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-jk">Jenis Kelamin</label>
+          <select id="f-jk">
+            <option value="">-- Pilih --</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-tgl">Tanggal Lahir</label>
+          <input type="date" id="f-tgl" />
+        </div>
+
+        <div class="form-group">
+          <label for="f-alamat">Alamat</label>
+          <input id="f-alamat" placeholder="Jl. Merdeka No.1" />
+        </div>
+
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-blue"  onclick="App.simpanSiswa()">💾 Simpan</button>
+        <button class="btn btn-gray"  onclick="App.resetSiswa()">✖ Reset</button>
+      </div>
+    </div>
+
+    <!-- Tabel Daftar Siswa -->
+    <div class="card">
+      <div class="card-title">Daftar Siswa</div>
+      <div class="search-row">
+        <input id="s-siswa" placeholder="🔍 Cari nama / NIS..." oninput="App.renderSiswa()" />
+        <select id="s-kelas" onchange="App.renderSiswa()">
+          <option value="">Semua Kelas</option>
+          <option>X-A</option><option>X-B</option>
+          <option>XI-A</option><option>XI-B</option>
+          <option>XII-A</option><option>XII-B</option>
+        </select>
+        <button class="btn btn-blue btn-sm" onclick="App.exportCSV()">⬇ Export CSV</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NIS</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>J/K</th>
+              <th>Tgl Lahir</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tb-siswa"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── HALAMAN: NILAI ─── -->
+  <div id="page-nilai" class="page">
+
+    <!-- Form Input Nilai -->
+    <div class="card">
+      <div class="card-title">📝 Input Nilai</div>
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="v-nis">Siswa</label>
+          <select id="v-nis"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="v-mapel">Mata Pelajaran</label>
+          <select id="v-mapel">
+            <option>Matematika</option>
+            <option>Bahasa Indonesia</option>
+            <option>Bahasa Inggris</option>
+            <option>IPA</option>
+            <option>IPS</option>
+            <option>Pemrograman</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="v-angka">Nilai (0 – 100)</label>
+          <input type="number" id="v-angka" min="0" max="100" placeholder="85" />
+        </div>
+
+        <div class="form-group">
+          <label for="v-smt">Semester</label>
+          <select id="v-smt">
+            <option>Ganjil</option>
+            <option>Genap</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-blue" onclick="App.simpanNilai()">💾 Simpan Nilai</button>
+      </div>
+    </div>
+
+    <!-- Tabel Rekap Nilai -->
+    <div class="card">
+      <div class="card-title">Rekap Nilai</div>
+      <div class="search-row">
+        <input id="s-nilai" placeholder="🔍 Cari siswa..." oninput="App.renderNilai()" />
+        <select id="s-mapel" onchange="App.renderNilai()">
+          <option value="">Semua Mapel</option>
+          <option>Matematika</option>
+          <option>Bahasa Indonesia</option>
+          <option>Bahasa Inggris</option>
+          <option>IPA</option>
+          <option>IPS</option>
+          <option>Pemrograman</option>
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Siswa</th>
+              <th>Kelas</th>
+              <th>Mata Pelajaran</th>
+              <th>Semester</th>
+              <th>Nilai</th>
+              <th>Grade</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tb-nilai"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── HALAMAN: LAPORAN ─── -->
+  <div id="page-laporan" class="page">
+    <div class="card">
+      <div class="card-title">🏆 Peringkat Siswa (berdasarkan Rata-rata Nilai)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>Rata-rata</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="tb-rank"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .container -->
+
+
+<!-- ══════════════════════════════════════
+     MODAL KONFIRMASI HAPUS
+══════════════════════════════════════ -->
+<div class="overlay" id="modal">
+  <div class="modal-box">
+    <h3>🗑 Konfirmasi Hapus</h3>
+    <p id="modal-msg">Yakin ingin menghapus data ini?</p>
+    <div class="btn-row">
+      <button class="btn btn-red"  id="modal-ok">Ya, Hapus</button>
+      <button class="btn btn-gray" onclick="App.closeModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TOAST NOTIFICATION
+══════════════════════════════════════ -->
+<div id="toast"></div>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT — urutan load penting!
+     1. db.js      (DB namespace)
+     2. models.js  (Class definitions)
+     3. app.js     (App namespace, uses DB + models)
+══════════════════════════════════════ -->
+<script src="js/db.js"></script>
+<script src="js/models.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

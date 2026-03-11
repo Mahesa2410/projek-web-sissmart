@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use Case Diagram — SisSmart Lite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      padding: 32px 16px 56px;
+    }
+    .page-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .page-title h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      color: #1e2535;
+      font-weight: 800;
+    }
+    .page-title p { color: #64748b; font-size: .85rem; margin-top: 5px; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(37,99,235,.08);
+    }
+
+    svg { display: block; margin: 0 auto; }
+
+    /* Legend */
+    .legend {
+      display: flex; gap: 22px; flex-wrap: wrap;
+      justify-content: center; margin-top: 22px;
+    }
+    .leg { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: #475569; }
+
+    /* Table */
+    .desc-table {
+      max-width: 1060px; margin: 28px auto 0;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .desc-table .head {
+      background: #1e40af;
+      color: #fff;
+      padding: 13px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    th {
+      background: #eff6ff; padding: 9px 14px;
+      text-align: left; color: #3b82f6;
+      font-size: .72rem; text-transform: uppercase;
+      letter-spacing: .07em; font-weight: 700;
+    }
+    td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; color: #374151; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8faff; }
+
+    .tip {
+      position: fixed; background: #1e2535; color: #fff;
+      padding: 9px 14px; border-radius: 8px; font-size: .78rem;
+      pointer-events: none; opacity: 0; transition: opacity .15s;
+      z-index: 99; max-width: 220px; line-height: 1.5;
+    }
+    .tip.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>Use Case Diagram</h1>
+  <p>SisSmart Lite — Sistem Informasi Manajemen Siswa</p>
+</div>
+
+<div class="wrap">
+<svg width="1000" height="680" viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a1" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0,9 3.5,0 7" fill="#94a3b8"/>
+    </marker>
+    <marker id="a2" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0,9 3.5,0 7" fill="#dc2626"/>
+    </marker>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3b82f6" flood-opacity=".12"/>
+    </filter>
+    <linearGradient id="sysBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── SYSTEM BOUNDARY ── -->
+  <rect x="195" y="44" width="660" height="610" rx="14"
+        fill="url(#sysBg)" stroke="#3b82f6" stroke-width="1.8"
+        stroke-dasharray="8,5" filter="url(#sh)"/>
+  <text x="525" y="70" text-anchor="middle"
+        font-family="'Plus Jakarta Sans',sans-serif" font-size="15"
+        font-weight="800" fill="#1d4ed8">
+    SisSmart Lite — Sistem Informasi Siswa
+  </text>
+
+  <!-- ══════════════════════════════════
+       AKTOR KIRI: ADMIN / GURU
+  ══════════════════════════════════ -->
+  <circle cx="80" cy="310" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="80" y1="330" x2="80" y2="378" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="52" y1="350" x2="108" y2="350" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="80" y1="378" x2="58"  y2="412" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="80" y1="378" x2="102" y2="412" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="80" y="430" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="12" font-weight="700" fill="#1e2535">Admin/Guru</text>
+
+  <!-- ══════════════════════════════════
+       AKTOR KANAN: SISWA
+  ══════════════════════════════════ -->
+  <circle cx="920" cy="390" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="920" y1="410" x2="920" y2="458" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="892" y1="430" x2="948" y2="430" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="920" y1="458" x2="898" y2="492" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="920" y1="458" x2="942" y2="492" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="920" y="510" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="12" font-weight="700" fill="#1e2535">Siswa</text>
+
+  <!-- ══════════════════════════════════
+       USE CASES — KOLOM KIRI (Admin)
+  ══════════════════════════════════ -->
+
+  <!-- UC1 Login -->
+  <ellipse cx="365" cy="120" rx="118" ry="28" fill="#fff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Admin/Guru masuk ke sistem menggunakan kredensial."/>
+  <text x="365" y="125" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Login Sistem</text>
+
+  <!-- UC2 Kelola Siswa -->
+  <ellipse cx="365" cy="210" rx="118" ry="28" fill="#fff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Tambah, edit, hapus, dan cari data siswa berdasarkan NIS, nama, atau kelas."/>
+  <text x="365" y="215" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Kelola Data Siswa</text>
+
+  <!-- UC3 Input Nilai -->
+  <ellipse cx="365" cy="300" rx="118" ry="28" fill="#fff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Input nilai siswa per mata pelajaran dan semester, serta hapus entri nilai."/>
+  <text x="365" y="305" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Input &amp; Kelola Nilai</text>
+
+  <!-- UC4 Export CSV -->
+  <ellipse cx="365" cy="390" rx="118" ry="28" fill="#fff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Ekspor seluruh data siswa ke format file CSV untuk keperluan arsip atau laporan."/>
+  <text x="365" y="395" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Ekspor Data CSV</text>
+
+  <!-- UC5 Lihat Laporan -->
+  <ellipse cx="365" cy="480" rx="118" ry="28" fill="#fff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Lihat peringkat siswa berdasarkan rata-rata nilai seluruh mata pelajaran."/>
+  <text x="365" y="485" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Lihat Laporan &amp; Peringkat</text>
+
+  <!-- UC6 Filter & Cari -->
+  <ellipse cx="365" cy="570" rx="118" ry="28" fill="#fff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Filter data siswa berdasarkan kelas, dan cari berdasarkan nama atau NIS."/>
+  <text x="365" y="575" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Cari &amp; Filter Data</text>
+
+  <!-- ══════════════════════════════════
+       USE CASES — KOLOM KANAN (Shared)
+  ══════════════════════════════════ -->
+
+  <!-- UC7 Lihat Dashboard -->
+  <ellipse cx="690" cy="165" rx="118" ry="28" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Tampilan ringkas: total siswa, total nilai, rata-rata, jumlah grade A, dan grafik distribusi."/>
+  <text x="690" y="170" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#15803d">Lihat Dashboard</text>
+
+  <!-- UC8 Lihat Rekap Nilai -->
+  <ellipse cx="690" cy="280" rx="118" ry="28" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#sh)" class="uc" data-tip="Tampilkan rekap nilai siswa dengan filter nama siswa dan mata pelajaran."/>
+  <text x="690" y="285" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#15803d">Lihat Rekap Nilai</text>
+
+  <!-- UC9 Hitung Grade (include) -->
+  <ellipse cx="690" cy="400" rx="118" ry="28" fill="#fef9c3" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" filter="url(#sh)" class="uc" data-tip="«include» Sistem otomatis mengkonversi nilai angka menjadi grade (A/B/C/D/E)."/>
+  <text x="690" y="396" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" font-style="italic" fill="#d97706">«include»</text>
+  <text x="690" y="411" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#92400e">Hitung Grade Otomatis</text>
+
+  <!-- UC10 Hitung Rata-rata (include) -->
+  <ellipse cx="690" cy="510" rx="118" ry="28" fill="#fef9c3" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" filter="url(#sh)" class="uc" data-tip="«include» Sistem otomatis menghitung rata-rata nilai siswa dari semua mata pelajaran."/>
+  <text x="690" y="506" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" font-style="italic" fill="#d97706">«include»</text>
+  <text x="690" y="521" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#92400e">Hitung Rata-rata Nilai</text>
+
+  <!-- UC11 Validasi Input (include) -->
+  <ellipse cx="690" cy="610" rx="118" ry="28" fill="#fef9c3" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" filter="url(#sh)" class="uc" data-tip="«include» Sistem memvalidasi input form sebelum data disimpan ke basis data."/>
+  <text x="690" y="606" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" font-style="italic" fill="#d97706">«include»</text>
+  <text x="690" y="621" text-anchor="middle" font-family="'Inter',sans-serif" font-size="12" font-weight="700" fill="#92400e">Validasi Input</text>
+
+  <!-- ══════════════════════════════════
+       ASOSIASI — Admin ke UC
+  ══════════════════════════════════ -->
+  <line x1="100" y1="298" x2="244" y2="130" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="100" y1="308" x2="244" y2="215" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="100" y1="325" x2="244" y2="305" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="100" y1="342" x2="244" y2="393" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="100" y1="355" x2="244" y2="480" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="100" y1="360" x2="244" y2="568" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+
+  <!-- Admin ke shared -->
+  <line x1="100" y1="290" x2="570" y2="170" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="100" y1="280" x2="570" y2="282" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a1)"/>
+
+  <!-- ══════════════════════════════════
+       ASOSIASI — Siswa ke UC
+  ══════════════════════════════════ -->
+  <line x1="900" y1="378" x2="810" y2="175" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a1)"/>
+  <line x1="900" y1="390" x2="810" y2="285" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a1)"/>
+
+  <!-- ══════════════════════════════════
+       INCLUDE RELATIONS
+  ══════════════════════════════════ -->
+  <!-- Input Nilai --include--> Hitung Grade -->
+  <line x1="484" y1="305" x2="570" y2="397" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+  <text x="510" y="346" font-family="'Inter',sans-serif" font-size="9" fill="#d97706" font-style="italic" transform="rotate(20,510,346)">«include»</text>
+
+  <!-- Lihat Laporan --include--> Hitung Rata-rata -->
+  <line x1="484" y1="488" x2="570" y2="510" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+  <text x="510" y="502" font-family="'Inter',sans-serif" font-size="9" fill="#d97706" font-style="italic">«include»</text>
+
+  <!-- Kelola Siswa --include--> Validasi Input -->
+  <line x1="484" y1="218" x2="570" y2="604" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+
+  <!-- Input Nilai --include--> Validasi Input -->
+  <line x1="484" y1="308" x2="570" y2="608" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+
+  <!-- Hitung Grade -- Hitung Rata-rata (vertical) -->
+  <line x1="690" y1="428" x2="690" y2="480" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+</svg>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg">
+    <svg width="36" height="18"><ellipse cx="18" cy="9" rx="16" ry="8" fill="#fff" stroke="#2563eb" stroke-width="1.8"/></svg>
+    Use Case Admin/Guru
+  </div>
+  <div class="leg">
+    <svg width="36" height="18"><ellipse cx="18" cy="9" rx="16" ry="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/></svg>
+    Use Case Bersama
+  </div>
+  <div class="leg">
+    <svg width="36" height="18"><ellipse cx="18" cy="9" rx="16" ry="8" fill="#fef9c3" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2"/></svg>
+    «include» Sistem
+  </div>
+  <div class="leg">
+    <svg width="46" height="18"><line x1="2" y1="9" x2="36" y2="9" stroke="#94a3b8" stroke-width="1.6"/><polygon points="36,5 46,9 36,13" fill="#94a3b8"/></svg>
+    Asosiasi
+  </div>
+  <div class="leg">
+    <svg width="46" height="18"><line x1="2" y1="9" x2="36" y2="9" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/><polygon points="36,5 46,9 36,13" fill="#d97706"/></svg>
+    «include»
+  </div>
+</div>
+
+<!-- TABEL DESKRIPSI -->
+<div class="desc-table">
+  <div class="head">📋 Deskripsi Use Case — SisSmart Lite</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">ID</th>
+        <th style="width:22%">Use Case</th>
+        <th style="width:18%">Aktor</th>
+        <th>Deskripsi</th>
+      </tr>
+    </thead>
+    <tbody id="tb-uc"></tbody>
+  </table>
+</div>
+
+<div id="tip" class="tip"></div>
+
+<script>
+const ucs = [
+  { id:'UC-01', name:'Login Sistem',             actor:'Admin/Guru',          desc:'Admin/Guru melakukan autentikasi untuk mengakses fitur-fitur sistem.' },
+  { id:'UC-02', name:'Kelola Data Siswa',         actor:'Admin/Guru',          desc:'Tambah, edit, hapus data siswa (NIS, nama, kelas, JK, tanggal lahir, alamat).' },
+  { id:'UC-03', name:'Input & Kelola Nilai',      actor:'Admin/Guru',          desc:'Input nilai siswa per mata pelajaran dan semester; hapus entri yang salah.' },
+  { id:'UC-04', name:'Ekspor Data CSV',           actor:'Admin/Guru',          desc:'Unduh data siswa dalam format CSV untuk arsip atau laporan ke pihak luar.' },
+  { id:'UC-05', name:'Lihat Laporan & Peringkat', actor:'Admin/Guru',          desc:'Tampilkan peringkat siswa berdasarkan rata-rata nilai semua mata pelajaran.' },
+  { id:'UC-06', name:'Cari & Filter Data',        actor:'Admin/Guru',          desc:'Saring daftar siswa berdasarkan kelas atau cari berdasarkan nama / NIS.' },
+  { id:'UC-07', name:'Lihat Dashboard',           actor:'Admin/Guru, Siswa',   desc:'Statistik ringkas: total siswa, total nilai, rata-rata, grade A, dan grafik.' },
+  { id:'UC-08', name:'Lihat Rekap Nilai',         actor:'Admin/Guru, Siswa',   desc:'Rekap nilai per siswa, dapat difilter berdasarkan nama atau mata pelajaran.' },
+  { id:'UC-09', name:'Hitung Grade Otomatis',     actor:'Sistem «include»',    desc:'Konversi otomatis nilai angka → A/B/C/D/E saat nilai disimpan atau ditampilkan.' },
+  { id:'UC-10', name:'Hitung Rata-rata Nilai',    actor:'Sistem «include»',    desc:'Rata-rata nilai per siswa dihitung otomatis dari semua entri nilai yang ada.' },
+  { id:'UC-11', name:'Validasi Input',            actor:'Sistem «include»',    desc:'Validasi otomatis pada form: NIS minimal 3 karakter, nilai 0–100, field wajib terisi.' },
+];
+
+const colr = {
+  'Admin/Guru':         '#dbeafe',
+  'Admin/Guru, Siswa':  '#dcfce7',
+  'Sistem «include»':   '#fef9c3',
+};
+
+const tb = document.getElementById('tb-uc');
+ucs.forEach((u, i) => {
+  tb.innerHTML += `<tr style="background:${i%2?'#f8faff':'#fff'}">
+    <td style="font-weight:700;color:#2563eb">${u.id}</td>
+    <td style="font-weight:600">${u.name}</td>
+    <td><span style="background:${colr[u.actor]||'#f1f5f9'};padding:2px 10px;border-radius:99px;font-size:.72rem;font-weight:700">${u.actor}</span></td>
+    <td>${u.desc}</td>
+  </tr>`;
+});
+
+const tip = document.getElementById('tip');
+document.querySelectorAll('.uc').forEach(el => {
+  el.style.cursor = 'pointer';
+  el.addEventListener('mouseenter', () => { tip.textContent = el.dataset.tip; tip.classList.add('show'); });
+  el.addEventListener('mousemove', e => { tip.style.left = (e.clientX+14)+'px'; tip.style.top = (e.clientY-10)+'px'; });
+  el.addEventListener('mouseleave', () => tip.classList.remove('show'));
+});
+</script>
+</body>
+</html>

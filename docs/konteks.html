@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagram Konteks — SisSmart Lite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      padding: 32px 16px 56px;
+    }
+    .page-title { text-align: center; margin-bottom: 28px; }
+    .page-title h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem; font-weight: 800; color: #1e2535;
+    }
+    .page-title p { color: #64748b; font-size: .85rem; margin-top: 5px; }
+
+    .wrap {
+      max-width: 980px; margin: 0 auto;
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 16px; padding: 28px;
+      box-shadow: 0 4px 24px rgba(37,99,235,.08);
+    }
+    svg { display: block; margin: 0 auto; }
+
+    /* Alur data tabel */
+    .flow-table {
+      max-width: 980px; margin: 28px auto 0;
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .flow-table .head {
+      background: #1e40af; color: #fff;
+      padding: 13px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .95rem; font-weight: 700;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    th {
+      background: #eff6ff; padding: 9px 14px; text-align: left;
+      color: #3b82f6; font-size: .72rem; text-transform: uppercase;
+      letter-spacing: .07em; font-weight: 700;
+    }
+    td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; color: #374151; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8faff; }
+
+    /* Legend */
+    .legend {
+      display: flex; gap: 22px; flex-wrap: wrap;
+      justify-content: center; margin-top: 22px;
+    }
+    .leg { display: flex; align-items: center; gap: 8px; font-size: .78rem; color: #475569; }
+  </style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>Diagram Konteks (DFD Level 0)</h1>
+  <p>SisSmart Lite — Sistem Informasi Manajemen Siswa</p>
+</div>
+
+<div class="wrap">
+<svg width="920" height="560" viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Arrow blue (into system) -->
+    <marker id="ab" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#2563eb"/>
+    </marker>
+    <!-- Arrow out (from system) -->
+    <marker id="ao" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#16a34a"/>
+    </marker>
+    <!-- Arrow gray both -->
+    <marker id="ag" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#64748b"/>
+    </marker>
+    <!-- Arrow amber -->
+    <marker id="aa" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#d97706"/>
+    </marker>
+    <!-- Arrow rose -->
+    <marker id="ar" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#dc2626"/>
+    </marker>
+
+    <filter id="sh1">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#2563eb" flood-opacity=".18"/>
+    </filter>
+    <filter id="sh2">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".09"/>
+    </filter>
+
+    <!-- Gradient for system circle -->
+    <radialGradient id="sysGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%"   stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </radialGradient>
+
+    <!-- Gradient for external entities -->
+    <linearGradient id="adminGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="siswaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="dbGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <linearGradient id="fileGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf4ff"/>
+      <stop offset="100%" stop-color="#e9d5ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ══════════════════════════════════════════
+       CENTRAL SYSTEM CIRCLE
+  ══════════════════════════════════════════ -->
+  <circle cx="460" cy="280" r="110"
+          fill="url(#sysGrad)" stroke="#2563eb" stroke-width="2.5"
+          filter="url(#sh1)"/>
+  <text x="460" y="265" text-anchor="middle"
+        font-family="'Plus Jakarta Sans',sans-serif"
+        font-size="15" font-weight="800" fill="#1d4ed8">SisSmart</text>
+  <text x="460" y="285" text-anchor="middle"
+        font-family="'Inter',sans-serif" font-size="11" fill="#3b82f6">Sistem Informasi</text>
+  <text x="460" y="300" text-anchor="middle"
+        font-family="'Inter',sans-serif" font-size="11" fill="#3b82f6">Manajemen Siswa</text>
+
+  <!-- ══════════════════════════════════════════
+       ENTITAS EKSTERNAL
+  ══════════════════════════════════════════ -->
+
+  <!-- [1] Admin / Guru — KIRI ATAS -->
+  <rect x="30" y="60" width="150" height="70" rx="10"
+        fill="url(#adminGrad)" stroke="#2563eb" stroke-width="1.8"
+        filter="url(#sh2)"/>
+  <text x="105" y="91" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif"
+        font-size="13" font-weight="800" fill="#1d4ed8">Admin / Guru</text>
+  <text x="105" y="108" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" fill="#3b82f6">(Pengguna Utama)</text>
+
+  <!-- [2] Siswa — KIRI BAWAH -->
+  <rect x="30" y="420" width="150" height="70" rx="10"
+        fill="url(#siswaGrad)" stroke="#16a34a" stroke-width="1.8"
+        filter="url(#sh2)"/>
+  <text x="105" y="451" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif"
+        font-size="13" font-weight="800" fill="#15803d">Siswa</text>
+  <text x="105" y="468" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" fill="#16a34a">(Pengguna Terbatas)</text>
+
+  <!-- [3] localStorage / DB — KANAN ATAS -->
+  <rect x="740" y="60" width="150" height="70" rx="10"
+        fill="url(#dbGrad)" stroke="#d97706" stroke-width="1.8"
+        filter="url(#sh2)"/>
+  <text x="815" y="88" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif"
+        font-size="13" font-weight="800" fill="#92400e">localStorage</text>
+  <text x="815" y="105" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" fill="#d97706">(Basis Data Lokal)</text>
+
+  <!-- [4] File CSV — KANAN BAWAH -->
+  <rect x="740" y="420" width="150" height="70" rx="10"
+        fill="url(#fileGrad)" stroke="#9333ea" stroke-width="1.8"
+        filter="url(#sh2)"/>
+  <text x="815" y="451" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif"
+        font-size="13" font-weight="800" fill="#7e22ce">File CSV</text>
+  <text x="815" y="468" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" fill="#9333ea">(Output Ekspor)</text>
+
+  <!-- ══════════════════════════════════════════
+       DATA FLOWS — Admin → Sistem
+  ══════════════════════════════════════════ -->
+  <!-- Admin → Sistem: Data Siswa & Nilai -->
+  <path d="M 182 88 Q 280 88 350 200" fill="none" stroke="#2563eb"
+        stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="185" y="108" width="140" height="22" rx="4" fill="#eff6ff" opacity=".9"/>
+  <text x="255" y="123" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#1d4ed8">Data Siswa &amp; Nilai</text>
+
+  <!-- Admin → Sistem: Perintah Filter/Cari -->
+  <path d="M 182 108 Q 260 160 352 232" fill="none" stroke="#2563eb"
+        stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="175" y="155" width="140" height="22" rx="4" fill="#eff6ff" opacity=".9"/>
+  <text x="245" y="170" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#1d4ed8">Perintah Filter/Cari</text>
+
+  <!-- Sistem → Admin: Dashboard & Laporan -->
+  <path d="M 353 230 Q 270 190 182 125" fill="none" stroke="#16a34a"
+        stroke-width="1.8" marker-end="url(#ao)"/>
+  <rect x="208" y="192" width="130" height="22" rx="4" fill="#f0fdf4" opacity=".9"/>
+  <text x="273" y="207" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#15803d">Dashboard &amp; Laporan</text>
+
+  <!-- ══════════════════════════════════════════
+       DATA FLOWS — Siswa → Sistem
+  ══════════════════════════════════════════ -->
+  <!-- Siswa → Sistem: Permintaan Lihat Data -->
+  <path d="M 182 445 Q 280 420 352 335" fill="none" stroke="#2563eb"
+        stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="174" y="375" width="140" height="22" rx="4" fill="#eff6ff" opacity=".9"/>
+  <text x="244" y="390" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#1d4ed8">Permintaan Lihat Data</text>
+
+  <!-- Sistem → Siswa: Info Dashboard & Nilai -->
+  <path d="M 352 345 Q 270 395 182 452" fill="none" stroke="#16a34a"
+        stroke-width="1.8" marker-end="url(#ao)"/>
+  <rect x="192" y="400" width="130" height="22" rx="4" fill="#f0fdf4" opacity=".9"/>
+  <text x="257" y="415" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#15803d">Info Dashboard &amp; Nilai</text>
+
+  <!-- ══════════════════════════════════════════
+       DATA FLOWS — Sistem ↔ localStorage
+  ══════════════════════════════════════════ -->
+  <!-- Sistem → DB: Tulis (simpan data) -->
+  <path d="M 568 200 Q 660 130 738 100" fill="none" stroke="#d97706"
+        stroke-width="1.8" marker-end="url(#aa)"/>
+  <rect x="590" y="118" width="120" height="22" rx="4" fill="#fefce8" opacity=".9"/>
+  <text x="650" y="133" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#92400e">Tulis / Simpan Data</text>
+
+  <!-- DB → Sistem: Baca data -->
+  <path d="M 738 112 Q 660 155 568 218" fill="none" stroke="#d97706"
+        stroke-width="1.8" marker-end="url(#aa)"/>
+  <rect x="588" y="148" width="120" height="22" rx="4" fill="#fefce8" opacity=".9"/>
+  <text x="648" y="163" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#92400e">Baca / Muat Data</text>
+
+  <!-- ══════════════════════════════════════════
+       DATA FLOWS — Sistem → File CSV
+  ══════════════════════════════════════════ -->
+  <!-- Sistem → CSV: Ekspor -->
+  <path d="M 568 340 Q 660 415 738 440" fill="none" stroke="#9333ea"
+        stroke-width="1.8" marker-end="url(#ar)"/>
+  <rect x="572" y="375" width="136" height="22" rx="4" fill="#fdf4ff" opacity=".9"/>
+  <text x="640" y="390" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="10" font-weight="600" fill="#7e22ce">Ekspor Data Siswa</text>
+
+  <!-- ══════════════════════════════════════════
+       LABELS — Entity numbers
+  ══════════════════════════════════════════ -->
+  <circle cx="30" cy="60" r="11" fill="#2563eb"/>
+  <text x="30" y="64" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="11" font-weight="700" fill="#fff">1</text>
+
+  <circle cx="30" cy="420" r="11" fill="#16a34a"/>
+  <text x="30" y="424" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="11" font-weight="700" fill="#fff">2</text>
+
+  <circle cx="740" cy="60" r="11" fill="#d97706"/>
+  <text x="740" y="64" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="11" font-weight="700" fill="#fff">3</text>
+
+  <circle cx="740" cy="420" r="11" fill="#9333ea"/>
+  <text x="740" y="424" text-anchor="middle" font-family="'Inter',sans-serif"
+        font-size="11" font-weight="700" fill="#fff">4</text>
+</svg>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg">
+    <svg width="40" height="18"><rect x="2" y="3" width="36" height="12" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/></svg>
+    Entitas Eksternal
+  </div>
+  <div class="leg">
+    <svg width="46" height="18"><line x1="2" y1="9" x2="36" y2="9" stroke="#2563eb" stroke-width="1.6"/><polygon points="36,5 46,9 36,13" fill="#2563eb"/></svg>
+    Aliran Input
+  </div>
+  <div class="leg">
+    <svg width="46" height="18"><line x1="2" y1="9" x2="36" y2="9" stroke="#16a34a" stroke-width="1.6"/><polygon points="36,5 46,9 36,13" fill="#16a34a"/></svg>
+    Aliran Output
+  </div>
+  <div class="leg">
+    <svg width="46" height="18"><line x1="2" y1="9" x2="36" y2="9" stroke="#d97706" stroke-width="1.6"/><polygon points="36,5 46,9 36,13" fill="#d97706"/></svg>
+    Aliran Data DB
+  </div>
+  <div class="leg">
+    <svg width="46" height="18"><line x1="2" y1="9" x2="36" y2="9" stroke="#9333ea" stroke-width="1.6"/><polygon points="36,5 46,9 36,13" fill="#9333ea"/></svg>
+    Aliran Ekspor
+  </div>
+</div>
+
+<!-- TABEL ALIRAN DATA -->
+<div class="flow-table">
+  <div class="head">📊 Keterangan Aliran Data (Data Flow)</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">No</th>
+        <th style="width:18%">Dari</th>
+        <th style="width:18%">Ke</th>
+        <th style="width:22%">Nama Aliran</th>
+        <th>Isi / Deskripsi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#fff">
+        <td style="font-weight:700;color:#2563eb">F-01</td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Admin/Guru</span></td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td>Data Siswa &amp; Nilai</td>
+        <td>NIS, nama, kelas, JK, tanggal lahir, alamat; nilai angka, mapel, semester</td>
+      </tr>
+      <tr style="background:#f8faff">
+        <td style="font-weight:700;color:#2563eb">F-02</td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Admin/Guru</span></td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td>Perintah Filter/Cari</td>
+        <td>Query pencarian berdasarkan nama, NIS, kelas, atau mata pelajaran</td>
+      </tr>
+      <tr style="background:#fff">
+        <td style="font-weight:700;color:#16a34a">F-03</td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td><span style="background:#dcfce7;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Admin/Guru</span></td>
+        <td>Dashboard &amp; Laporan</td>
+        <td>Statistik, grafik distribusi grade &amp; kelas, tabel nilai, peringkat siswa</td>
+      </tr>
+      <tr style="background:#f8faff">
+        <td style="font-weight:700;color:#2563eb">F-04</td>
+        <td><span style="background:#dcfce7;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Siswa</span></td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td>Permintaan Lihat Data</td>
+        <td>Permintaan melihat dashboard, rekap nilai, dan grafik statistik kelas</td>
+      </tr>
+      <tr style="background:#fff">
+        <td style="font-weight:700;color:#16a34a">F-05</td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td><span style="background:#dcfce7;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Siswa</span></td>
+        <td>Info Dashboard &amp; Nilai</td>
+        <td>Statistik ringkas, nilai siswa, dan grade yang dapat dilihat siswa</td>
+      </tr>
+      <tr style="background:#f8faff">
+        <td style="font-weight:700;color:#d97706">F-06</td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td><span style="background:#fef9c3;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">localStorage</span></td>
+        <td>Tulis / Simpan Data</td>
+        <td>JSON data siswa dan nilai disimpan via localStorage.setItem()</td>
+      </tr>
+      <tr style="background:#fff">
+        <td style="font-weight:700;color:#d97706">F-07</td>
+        <td><span style="background:#fef9c3;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">localStorage</span></td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td>Baca / Muat Data</td>
+        <td>JSON data siswa dan nilai dibaca via localStorage.getItem() saat halaman dimuat</td>
+      </tr>
+      <tr style="background:#f8faff">
+        <td style="font-weight:700;color:#9333ea">F-08</td>
+        <td><span style="background:#dbeafe;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">Sistem</span></td>
+        <td><span style="background:#f3e8ff;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700">File CSV</span></td>
+        <td>Ekspor Data Siswa</td>
+        <td>Data siswa (NIS, nama, kelas, dll.) di-download dalam format .csv melalui Blob API</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
